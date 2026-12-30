@@ -23,6 +23,8 @@ jobs:
           gradle-version: "8.11.1"
 
       - name: Build debug APK
+        env:
+        GRADLE_OPTS: "-Xmx4g -Dfile.encoding=UTF-8"
         run: gradle assembleDebug --no-daemon -Pandroid.useAndroidX=true -Pandroid.nonTransitiveRClass=true
 
       - name: Upload APK
